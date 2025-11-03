@@ -1,0 +1,34 @@
+{
+    "name": "gmailchk2",
+    "version": "1.0.0",
+    "description": "a snippet for checking new emails from gmail imap",
+    "repository": "git@bitbucket.org:goldfiction2/gmailchk.git",
+    "main": "web.js",
+    "node_version": "18.20.2",
+    "dependencies": {
+        "imap": "^0.8.19",
+        "mailparser": "^3.7.0",
+        "node-pop3": "",
+        "tls": "^0.0.1"
+    },
+    "devDependencies": {
+        "coffeescript": "2.7.0",
+        "mocha": "11.7.1",
+        "nodemon": "3.1.10"
+    },
+    "scripts": {
+	"start":"node web.js 60 > log.log",
+        "start2": "export NODE_OPTIONS=--openssl-legacy-provider; node web.js > log.log",
+        "test": "mocha --openssl-legacy-provider --require coffeescript/register --no-color --reporter min -t 20000 test/test.coffee",
+        "test:watch": "nodemon --delay 2 -q -x \"npm test\"",
+        "test:slow": "mocha --openssl-legacy-provider --require coffeescript/register --no-color --reporter min -t 20000 test/test.slow.coffee",
+        "install:nobin": "npm install --no-bin-links --no-optional --omit=optional --ignore-scripts",
+        "install:prod": "npm install --production --omit=dev",
+        "install:prod2": "npm install --production --omit=dev --no-bin-links",
+        "git": "git add .; git commit -m \"update\"; echo gitted...",
+        "git:push": "git push scm; echo pushed...",
+        "git:setup": "git config --global user.name \"username\";git config --global user.email \"username@gmail.com\";git branch --set-upstream-to=origin/master master;"
+    },
+    "author": "glidev5@gmail.com",
+    "license": "Apache-2"
+}
