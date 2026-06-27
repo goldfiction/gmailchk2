@@ -1,6 +1,6 @@
 {
     "name": "gmailchk2",
-    "version": "1.0.0",
+    "version": "1.0.2",
     "description": "a snippet for checking new emails from gmail imap",
     "repository": "git@bitbucket.org:goldfiction2/gmailchk.git",
     "main": "web.js",
@@ -9,7 +9,9 @@
         "imap": "^0.8.19",
         "mailparser": "^3.7.0",
         "node-pop3": "",
-        "tls": "^0.0.1"
+        "tls": "^0.0.1",
+        "gqemail":"",
+        "gquseesmodule":""
     },
     "devDependencies": {
         "coffeescript": "2.7.0",
@@ -17,7 +19,8 @@
         "nodemon": "3.1.10"
     },
     "scripts": {
-	"start":"node web.js 60 > log.log",
+        "start": "node web.js 60 > log.log",
+        "sendtest":"node send.js targetemail message",
         "start2": "export NODE_OPTIONS=--openssl-legacy-provider; node web.js > log.log",
         "test": "mocha --openssl-legacy-provider --require coffeescript/register --no-color --reporter min -t 20000 test/test.coffee",
         "test:watch": "nodemon --delay 2 -q -x \"npm test\"",
